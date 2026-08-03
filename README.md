@@ -1,10 +1,12 @@
 # sensorwatch
 
 [![CI](https://github.com/lcjanke2020/sensorwatch/actions/workflows/ci.yml/badge.svg)](https://github.com/lcjanke2020/sensorwatch/actions/workflows/ci.yml)
+[![crates.io](https://img.shields.io/crates/v/sensorwatch?logo=rust&label=crates.io%20%28lib%29)](https://crates.io/crates/sensorwatch)
 [![PyPI](https://img.shields.io/pypi/v/sensorwatch?logo=pypi&logoColor=white)](https://pypi.org/project/sensorwatch/)
 [![Python versions](https://img.shields.io/pypi/pyversions/sensorwatch)](https://pypi.org/project/sensorwatch/)
-[![crates.io](https://img.shields.io/crates/v/sensorwatch?logo=rust)](https://crates.io/crates/sensorwatch)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+<sub>The crates.io badge tracks the `sensorwatch` **library** crate; the CLI is repo-only (`publish = false`).</sub>
 
 A lightweight hardware sensor monitor for Windows. It reads [HWiNFO64](https://www.hwinfo.com/)'s
 shared-memory sensor feed and logs readings as JSON Lines with daily file
@@ -559,9 +561,12 @@ published crates in the conventional `-sys` split, plus the repo-only CLI:
 - **`sensorwatch`** — a safe, RAII wrapper.
 - **`sensorwatch-cli`** — the `sensorwatch` command-line binary on top of the safe
   wrapper; repo-only (`publish = false`), with a one-shot `snapshot` subcommand,
-  the `log` logger loop, the `watch` alerting command, and the `report` history
-  digest (`cargo run -p sensorwatch-cli -- watch` from `rust/`, exit codes and
-  JSON shapes in [`rust/sensorwatch-cli/README.md`](rust/sensorwatch-cli/README.md)).
+  the `log` logger loop, the `watch` alerting command, the `report` history
+  digest, and the flat-Parquet `export` for per-sample deep analysis (its
+  `--out` writes a caller-named file — see the CLI README for the truncation
+  and input-log-alias rules) (`cargo run -p sensorwatch-cli -- watch` from
+  `rust/`, exit codes and JSON shapes in
+  [`rust/sensorwatch-cli/README.md`](rust/sensorwatch-cli/README.md)).
 
 ```rust
 use sensorwatch::Session;

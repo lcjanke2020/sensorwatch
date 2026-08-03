@@ -65,6 +65,14 @@ release notes unless they prefer to remain anonymous.
   adversarial lines in the test suite. `report` adds no new listener,
   privilege, or input class — it is the same bounded replay parser behind a
   read-only, size-capped digest.
+- `export` writes one **caller-named file** (`--out <PATH>`, created or
+  truncated with no prompt) — a user-directed *output* class the fixed
+  state/log directories above don't have, though it adds no listener, no
+  privilege, and no new input class (it streams the same bounded replay
+  parser as `report`). The one refusal: an `--out` that names or aliases a
+  selected input log fails closed (canonical-path **and** file-identity alias
+  checks — symlinks, `.` segments, case folding, hard links), so an export
+  can never truncate the history it reads.
 - Opens no network listeners.
 - The binary wheel ships a compiled cffi extension (`sensorwatch._sw_cffi`) with
   the C core statically linked in; Python imports it from the package directory,
